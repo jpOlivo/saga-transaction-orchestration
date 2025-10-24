@@ -1,0 +1,107 @@
+{
+  "createTime": 1761149694088,
+  "updateTime": 1761171015536,
+  "name": "merchantTransactionRollbackFlow",
+  "description": "Merchant Transaction Rollback Flow",
+  "version": 1,
+  "tasks": [
+    {
+      "name": "setReferenceTaskName",
+      "taskReferenceName": "setReferenceTaskName_ref",
+      "inputParameters": {
+        "failureTaskId": "${workflow.input.failureTaskId}"
+      },
+      "type": "SIMPLE",
+      "decisionCases": {},
+      "defaultCase": [],
+      "forkTasks": [],
+      "startDelay": 0,
+      "joinOn": [],
+      "optional": false,
+      "defaultExclusiveJoinTask": [],
+      "asyncComplete": false,
+      "loopOver": [],
+      "onStateChange": {},
+      "permissive": false
+    },
+    {
+      "name": "switch",
+      "taskReferenceName": "switch_ref",
+      "inputParameters": {
+        "switchCaseValue": "${setReferenceTaskName_ref.output.referenceTaskName}"
+      },
+      "type": "SWITCH",
+      "decisionCases": {
+        "createTransaction_ref": [
+          {
+            "name": "revertTransaction",
+            "taskReferenceName": "revertTransaction_ref",
+            "inputParameters": {
+              "transactionId": "${setReferenceTaskName_ref.output.transactionId}"
+            },
+            "type": "SIMPLE",
+            "decisionCases": {},
+            "defaultCase": [],
+            "forkTasks": [],
+            "startDelay": 0,
+            "joinOn": [],
+            "optional": false,
+            "defaultExclusiveJoinTask": [],
+            "asyncComplete": false,
+            "loopOver": [],
+            "onStateChange": {},
+            "permissive": false
+          }
+        ],
+        "createReceivable_ref": [
+          {
+            "name": "revertAll",
+            "taskReferenceName": "revertAll_ref",
+            "inputParameters": {
+              "transactionId": "${setReferenceTaskName_ref.output.transactionId}",
+              "receivableId": "${setReferenceTaskName_ref.output.receivableId}"
+            },
+            "type": "SIMPLE",
+            "decisionCases": {},
+            "defaultCase": [],
+            "forkTasks": [],
+            "startDelay": 0,
+            "joinOn": [],
+            "optional": false,
+            "defaultExclusiveJoinTask": [],
+            "asyncComplete": false,
+            "loopOver": [],
+            "onStateChange": {},
+            "permissive": false
+          }
+        ]
+      },
+      "defaultCase": [],
+      "forkTasks": [],
+      "startDelay": 0,
+      "joinOn": [],
+      "optional": false,
+      "defaultExclusiveJoinTask": [],
+      "asyncComplete": false,
+      "loopOver": [],
+      "evaluatorType": "value-param",
+      "expression": "switchCaseValue",
+      "onStateChange": {},
+      "permissive": false
+    }
+  ],
+  "inputParameters": [],
+  "outputParameters": {},
+  "failureWorkflow": "",
+  "schemaVersion": 2,
+  "restartable": true,
+  "workflowStatusListenerEnabled": false,
+  "ownerEmail": "juam17@gmail.com",
+  "timeoutPolicy": "ALERT_ONLY",
+  "timeoutSeconds": 0,
+  "variables": {},
+  "inputTemplate": {},
+  "enforceSchema": true,
+  "metadata": {},
+  "maskedFields": []
+}

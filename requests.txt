@@ -1,0 +1,48 @@
+curl --location 'http://localhost:8081/triggerTransactionOrderFlow' \
+ --header 'Content-Type: application/json' \
+ --data '{
+     "value": "111.11",
+     "description": "foo",
+     "method": "debit_card",
+     "cardNumber": "5254133674403564",
+     "cardHolderName": "Juan Perez",
+     "cardExpirationDate": "11/26",
+     "cardCvv": "111"
+     }'
+     
+curl --location 'http://localhost:8081/triggerTransactionOrderFlow' \
+ --header 'Content-Type: application/json' \
+ --data '{
+     "value": "222.22",
+     "description": "foo",
+     "method": "credit_card",
+     "cardNumber": "4123456789012345",
+     "cardHolderName": "Hernan Tobio",
+     "cardExpirationDate": "09/32",
+     "cardCvv": "222"
+     }'     
+     
+     
+curl  http://localhost:8080/transactions
+curl  http://localhost:8080/receivables 
+
+curl --location 'http://localhost:8080/receivables' \
+ --header 'Content-Type: application/json' \
+ --data '{
+    "id": "31",
+    "status": "waiting_funds",
+    "create_date": "15/03/2026",
+    "subtotal": "100",
+    "discount": "4",
+    "total": "96",
+    "transaction_id": "1"
+     }'  
+     
+curl -X PUT --location 'http://localhost:3000/numerator/test-and-set' \
+ --header 'Content-Type: application/json' \
+ --data '{
+    "oldValue": 3,
+    "newValue": 4
+    }' 
+         
+ 
